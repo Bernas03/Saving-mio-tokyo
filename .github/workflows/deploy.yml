@@ -47,7 +47,7 @@ jobs:
       - name: Instalar Chromium para pré-renderização
         run: pnpm exec playwright install --with-deps chromium
 
-            - name: Pré-renderizar páginas
+      - name: Pré-renderizar páginas
         run: node scripts/prerender.mjs
         env:
           PORT: 3000
