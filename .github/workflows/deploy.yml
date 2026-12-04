@@ -41,19 +41,18 @@ jobs:
       - name: Copiar CNAME
         run: cp CNAME dist/public/CNAME
 
-      - name: Gerar páginas para as rotas da SPA
-        working-directory: dist/public
-        run: |
-          cp index.html 404.html
-          for page in コレクション 私たちについて お問い合わせ 配送追跡 利用規約 プライバシーポリシー 返金ポリシー 配送ポリシー 注文完了; do
-            mkdir -p "$page"
-            cp index.html "$page/index.html"
-          done
-          mkdir -p "商品"
-          for id in バケットバッグ-ブルー バケットバッグ-ブラウン バケットバッグ-グリーン バケットバッグ-イエロー; do
-            mkdir -p "商品/$id"
-            cp index.html "商品/$id/index.html"
-          done
+      - name: Copiar shell da SPA para 404
+        run: cp dist/public/index.html dist/public/404.html
+
+      - name: Instalar Chromium para pré-renderização
+        run: pnpm exec playwright install --with-deps chromium
+
+            - name: Pré-renderizar páginas
+        run: node scripts/prerender.mjs
+        env:
+          PORT: 3000
+          BASE_PATH: /
+          NODE_ENV: production
 
       - uses: actions/upload-pages-artifact@v3
         with:
