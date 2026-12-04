@@ -20,6 +20,7 @@ import {
   ShippingPage,
   TermsPage,
 } from '@/pages/PolicyPages';
+import { CommercePage } from '@/pages/CommercePage';
 import {
   Route,
   Switch,
@@ -122,6 +123,12 @@ function Storefront() {
         </Route>
         <Route path="/配送ポリシー">
           <ShippingPage />
+        </Route>
+        <Route path="/特定商取引法に基づく表記">
+          <CommercePage />
+        </Route>
+        <Route path="/%E7%89%B9%E5%AE%9A%E5%95%86%E5%8F%96%E5%BC%95%E6%B3%95%E3%81%AB%E5%9F%BA%E3%81%A5%E3%81%8F%E8%A1%A8%E8%A8%98">
+          <CommercePage />
         </Route>
         <Route path="/注文完了">
           <OrderCompletePage />

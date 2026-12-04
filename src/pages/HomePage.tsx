@@ -13,7 +13,7 @@ export function HomePage() {
             <em className="hero-line">バッグ。</em>
           </h1>
           <p className="hero-description">
-            バッグの小さなコレクションです。それぞれのバッグには、説明、素材、サイズが記載されています。
+            毎日使えるバケットバッグを、4色でご用意しています。素材とサイズは商品ページでご確認いただけます。
           </p>
           <div className="hero-actions">
             <Link href="/コレクション" className="button-primary">

@@ -27,7 +27,7 @@ export function ProductPage({ onAdd }: ProductPageProps) {
       <main className="product-page">
         <div>
           <p>商品が見つかりません</p>
-          <Link href="/collections/コレクション">コレクションに戻る</Link>
+          <Link href="/コレクション">コレクションに戻る</Link>
         </div>
       </main>
     );
@@ -45,7 +45,7 @@ export function ProductPage({ onAdd }: ProductPageProps) {
               type="button"
               className={index === active ? 'is-active' : undefined}
               onClick={() => setActive(index)}
-              aria-label={`Photo ${index + 1}`}
+              aria-label={`写真 ${index + 1}`}
             >
               <img src={src} alt="" />
             </button>

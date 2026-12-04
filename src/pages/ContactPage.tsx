@@ -3,11 +3,11 @@ import { InfoPage } from '@/components/InfoPage';
 import { storeInfo } from '@/data/store-info';
 
 const subjects = [
-  'An order',
-  'Shipping and tracking',
-  'Returns and refunds',
-  'Products',
-  'Other',
+  'ご注文について',
+  '配送と追跡について',
+  '返品と返金について',
+  '商品について',
+  'その他',
 ];
 
 // The form opens the visitor's email app; no server processes the data.

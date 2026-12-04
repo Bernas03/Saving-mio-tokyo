@@ -50,7 +50,7 @@ jobs:
             cp index.html "$page/index.html"
           done
           mkdir -p "商品"
-          for id in bucket-bag-blue bucket-bag-brown bucket-bag-green bucket-bag-yellow; do
+          for id in バケットバッグ-ブルー バケットバッグ-ブラウン バケットバッグ-グリーン バケットバッグ-イエロー; do
             mkdir -p "商品/$id"
             cp index.html "商品/$id/index.html"
           done

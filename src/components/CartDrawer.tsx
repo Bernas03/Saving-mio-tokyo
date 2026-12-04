@@ -10,6 +10,8 @@ export type CartLine = {
   quantity: number;
 };
 
+const SHIPPING_FEE = 4500;
+
 type CartDrawerProps = {
   open: boolean;
   items: CartLine[];
@@ -48,6 +50,7 @@ export function CartDrawer({
   }
 
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const total = subtotal + SHIPPING_FEE;
 
   const handleCheckout = async () => {
     setLoading(true);
@@ -57,7 +60,7 @@ export function CartDrawer({
         items.map((line) => ({ id: line.product.id, quantity: line.quantity })),
       );
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError('問題が発生しました。もう一度お試しください。');
       setLoading(false);
     }
   };
@@ -99,10 +102,10 @@ export function CartDrawer({
                   <div className="cart-item-details">
                     <h3>{product.name}</h3>
                     <p>{formatPrice(product.price)}</p>
-                    <div className="quantity-control" aria-label={`Quantity of ${product.name}`}>
+                    <div className="quantity-control" aria-label={`${product.name}の数量`}>
                       <button
                         type="button"
-                        aria-label={`Decrease quantity of ${product.name}`}
+                        aria-label={`${product.name}の数量を減らす`}
                         onClick={() => onDecrement(product.id)}
                       >
                         <Minus size={12} />
@@ -110,7 +113,7 @@ export function CartDrawer({
                       <span>{quantity}</span>
                       <button
                         type="button"
-                        aria-label={`Increase quantity of ${product.name}`}
+                        aria-label={`${product.name}の数量を増やす`}
                         onClick={() => onIncrement(product.id)}
                       >
                         <Plus size={12} />
@@ -134,6 +137,14 @@ export function CartDrawer({
               <div className="subtotal-row">
                 <span>小計</span>
                 <strong>{formatPrice(subtotal)}</strong>
+              </div>
+              <div className="subtotal-row">
+                <span>送料</span>
+                <strong>{formatPrice(SHIPPING_FEE)}</strong>
+              </div>
+              <div className="subtotal-row">
+                <span>合計</span>
+                <strong>{formatPrice(total)}</strong>
               </div>
               <button
                 className="drawer-continue"

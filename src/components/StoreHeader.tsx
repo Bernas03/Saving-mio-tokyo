@@ -21,7 +21,7 @@ export function StoreHeader({ itemCount, onOpenCart }: StoreHeaderProps) {
         className="cart-trigger"
         type="button"
         onClick={onOpenCart}
-        aria-label={`Open cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
+        aria-label={`カートを開く（${itemCount}点）`}
       >
         <span>カート</span>
         <ShoppingBag size={17} strokeWidth={1.5} aria-hidden="true" />
