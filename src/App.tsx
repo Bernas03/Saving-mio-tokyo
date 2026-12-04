@@ -34,7 +34,7 @@ function NotFoundPage() {
   return (
     <main className="not-found">
       <div>
-        <span className="eyebrow">MIO TOKYO / 夢鞄</span>
+        <span className="eyebrow">MIO TOKYO</span>
         <h1>このページは存在しません.</h1>
         <Link href="/">ホームに戻る</Link>
       </div>

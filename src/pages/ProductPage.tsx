@@ -27,7 +27,7 @@ export function ProductPage({ onAdd }: ProductPageProps) {
       <main className="product-page">
         <div>
           <p>商品が見つかりません</p>
-          <Link href="/collections/夢鞄">コレクションに戻る</Link>
+          <Link href="/collections/コレクション">コレクションに戻る</Link>
         </div>
       </main>
     );
