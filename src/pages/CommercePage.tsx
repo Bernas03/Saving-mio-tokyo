@@ -31,7 +31,7 @@ export function CommercePage() {
           <dd>4500円（全注文一律）</dd>
 
           <dt>支払い方法</dt>
-          <dd>クレジットカード（Stripe の決済ページより）</dd>
+          <dd>カード（Visa、Mastercard、JCB など）、Apple Pay、Google Pay（Stripe の決済ページより）</dd>
 
           <dt>支払い時期</dt>
           <dd>ご注文時にお支払いいただきます</dd>
